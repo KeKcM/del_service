@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель оператора - Система доставки DEL</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <img src="https://img.icons8.com/?size=100&id=43613&format=png&color=000000" alt="Логотип" class="header-logo">
+                <h1>Система доставки DEL - Панель оператора</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userInfo">Оператор</span>
+                <button onclick="logout()" class="logout-btn">Выйти</button>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="dashboard-nav">
+                <button class="nav-btn active" onclick="showSection('orders')">Заказы</button>
+                <button class="nav-btn" onclick="showSection('clients')">Клиенты</button>
+                <button class="nav-btn" onclick="showSection('register')">Регистрация клиента</button>
+                <button class="nav-btn" onclick="showSection('products')">Товары</button>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Секция заказов -->
+                <div id="ordersSection" class="content-section active">
+                    <h2>Управление заказами</h2>
+                    <div class="table-actions">
+                        <button class="btn-primary" onclick="createOrder()">Создать новый заказ</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="ordersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Дата</th>
+                                    <th>Клиент</th>
+                                    <th>Статус</th>
+                                    <th>Сумма</th>
+                                    <th>Курьер</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <tr>
+                                    <td colspan="7" class="loading-row">Загрузка заказов...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Секция клиентов -->
+                <div id="clientsSection" class="content-section">
+                    <h2>Клиенты</h2>
+                    <div class="table-container">
+                        <table id="clientsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>ФИО</th>
+                                    <th>Телефон</th>
+                                    <th>Email</th>
+                                    <th>Адрес</th>
+                                    <th>Скидка %</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientsTableBody">
+                                <tr>
+                                    <td colspan="7" class="loading-row">Загрузка клиентов...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Секция регистрации клиента -->
+                <div id="registerSection" class="content-section">
+                    <h2>Регистрация нового клиента</h2>
+                    <div class="form-container">
+                        <form id="registerForm" onsubmit="registerClient(event)">
+                            <div class="form-group">
+                                <label>Имя:</label>
+                                <input type="text" id="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Фамилия:</label>
+                                <input type="text" id="lastName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Отчество:</label>
+                                <input type="text" id="patronymic">
+                            </div>
+                            <div class="form-group">
+                                <label>Телефон:</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email:</label>
+                                <input type="email" id="email">
+                            </div>
+                            <div class="form-group">
+                                <label>Адрес:</label>
+                                <textarea id="address" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Скидка %:</label>
+                                <input type="number" id="discount" min="0" max="100" value="0">
+                            </div>
+                            <button type="submit" class="btn-primary">Зарегистрировать клиента</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Секция товаров -->
+                <div id="productsSection" class="content-section">
+                    <h2>Товары</h2>
+                    <div class="table-container">
+                        <table id="productsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Название</th>
+                                    <th>Вес (кг)</th>
+                                    <th>Цена (₽)</th>
+                                    <th>Объем (м³)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody">
+                                <tr>
+                                    <td colspan="5" class="loading-row">Загрузка товаров...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/operator-dashboard.js"></script>
+</body>
+
+</html>

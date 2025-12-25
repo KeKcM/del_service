@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему доставки</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <img src="https://img.icons8.com/?size=100&id=43613&format=png&color=000000" alt="Иконка доставки" class="login-icon">
+            <h1>Система доставки DEL</h1>
+            <p class="subtitle">Войдите в свой аккаунт</p>
+        </div>
+
+        <form id="loginForm" class="login-form">
+            <div class="form-group">
+                <label for="login">
+                    Логин:
+                </label>
+                <input type="text" id="login" name="login" placeholder="Введите ваш логин" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">
+                    Пароль:
+                </label>
+                <input type="password" id="password" name="password" placeholder="Введите ваш пароль" required>
+                <div class="password-toggle" onclick="togglePassword()">
+                </div>
+            </div>
+
+            <div class="error-message" id="errorMessage">
+                <span id="errorText"></span>
+            </div>
+
+            <button type="button" onclick="attemptLogin()" class="login-btn">
+                Войти
+            </button>
+
+            <div class="guest-section">
+                <div class="divider">
+                    <span>или</span>
+                </div>
+
+                <button type="button" onclick="loginAsGuest()" class="guest-btn">
+                    Войти как гость
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script src="/js/login.js"></script>
+</body>
+
+</html>

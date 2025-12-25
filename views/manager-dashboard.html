@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель менеджера - Система доставки DEL</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <img src="https://img.icons8.com/?size=100&id=43613&format=png&color=000000" alt="Логотип" class="header-logo">
+                <h1>Система доставки DEL - Панель менеджера</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userInfo">Менеджер</span>
+                <button onclick="logout()" class="logout-btn">Выйти</button>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="dashboard-nav">
+                <button class="nav-btn active" onclick="showSection('dashboard')">Дашборд</button>
+                <button class="nav-btn" onclick="showSection('orders')">Заказы</button>
+                <button class="nav-btn" onclick="showSection('couriers')">Курьеры</button>
+                <button class="nav-btn" onclick="showSection('products')">Товары</button>
+                <button class="nav-btn" onclick="showSection('reports')">Отчеты</button>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Секция дашборда -->
+                <div id="dashboardSection" class="content-section active">
+                    <h2>Обзор системы</h2>
+                    <div class="stats">
+                        <div class="stat-card">
+                            <h3>Всего заказов</h3>
+                            <p id="totalOrders">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Активных курьеров</h3>
+                            <p id="activeCouriers">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Всего клиентов</h3>
+                            <p id="totalClients">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Товаров в каталоге</h3>
+                            <p id="totalProducts">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Секция заказов -->
+                <div id="ordersSection" class="content-section">
+                    <h2>Заказы</h2>
+                    <div class="table-container">
+                        <table id="ordersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Дата</th>
+                                    <th>Клиент</th>
+                                    <th>Статус</th>
+                                    <th>Сумма</th>
+                                    <th>Курьер</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <tr>
+                                    <td colspan="6" class="loading-row">Загрузка заказов...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Секция курьеров -->
+                <div id="couriersSection" class="content-section">
+                    <h2>Курьеры</h2>
+                    <div class="table-container">
+                        <table id="couriersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>ФИО</th>
+                                    <th>Статус</th>
+                                    <th>Транспорт</th>
+                                    <th>Телефоны</th>
+                                </tr>
+                            </thead>
+                            <tbody id="couriersTableBody">
+                                <tr>
+                                    <td colspan="5" class="loading-row">Загрузка курьеров...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Секция товаров -->
+                <div id="productsSection" class="content-section">
+                    <h2>Товары</h2>
+                    <div class="table-container">
+                        <table id="productsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Название</th>
+                                    <th>Вес (кг)</th>
+                                    <th>Цена (₽)</th>
+                                    <th>Объем (м³)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody">
+                                <tr>
+                                    <td colspan="5" class="loading-row">Загрузка товаров...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Секция отчетов -->
+                <div id="reportsSection" class="content-section">
+                    <h2>Отчеты</h2>
+                    <div class="reports-actions">
+                        <button class="btn-primary" onclick="generateOrdersReport()">Отчет по заказам</button>
+                        <button class="btn-primary" onclick="generateCouriersReport()">Отчет по курьерам</button>
+                        <button class="btn-primary" onclick="generateSalesReport()">Отчет по продажам</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/manager-dashboard.js"></script>
+</body>
+
+</html>

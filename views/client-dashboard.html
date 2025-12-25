@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель клиента - Система доставки DEL</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <img src="https://img.icons8.com/?size=100&id=43613&format=png&color=000000" alt="Логотип" class="header-logo">
+                <h1>Система доставки DEL - Панель клиента</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userInfo">Загрузка...</span>
+                <button onclick="logout()" class="logout-btn">Выйти</button>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="dashboard-nav">
+                <button class="nav-btn active" onclick="showSection('products')">Товары</button>
+                <button class="nav-btn" onclick="showSection('cart')">Корзина</button>
+                <button class="nav-btn" onclick="showSection('orders')">Мои заказы</button>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Секция товаров -->
+                <div id="productsSection" class="content-section active">
+                    <h2>Каталог товаров</h2>
+                    <div class="table-container">
+                        <table id="productsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Название</th>
+                                    <th>Вес (кг)</th>
+                                    <th>Цена (₽)</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody">
+                                <tr>
+                                    <td colspan="5" class="loading-row">Загрузка...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Секция корзины -->
+                <div id="cartSection" class="content-section">
+                    <h2>Моя корзина</h2>
+                    <div class="table-container">
+                        <table id="cartTable">
+                            <thead>
+                                <tr>
+                                    <th>Товар</th>
+                                    <th>Цена</th>
+                                    <th>Количество</th>
+                                    <th>Итого</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartTableBody">
+                                <tr>
+                                    <td colspan="5" class="loading-row">Загрузка корзины...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="cart-total" id="cartTotal">
+                        Общая сумма: <span>0 ₽</span>
+                    </div>
+                    <button class="btn-primary" onclick="checkout()">Оформить заказ</button>
+                </div>
+
+                <!-- Секция заказов -->
+                <div id="ordersSection" class="content-section">
+                    <h2>Мои заказы</h2>
+                    <div class="table-container">
+                        <table id="ordersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID заказа</th>
+                                    <th>Дата</th>
+                                    <th>Статус</th>
+                                    <th>Сумма</th>
+                                    <th>Детали</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <tr>
+                                    <td colspan="5" class="loading-row">Загрузка заказов...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/client-dashboard.js"></script>
+</body>
+
+</html>

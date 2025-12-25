@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель гостя - Система доставки DEL</title>
+    <link rel="stylesheet" href="/css/guest.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Шапка -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <img src="https://img.icons8.com/?size=100&id=43613&format=png&color=000000" alt="Логотип" class="header-logo">
+                <h1>Система доставки DEL</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info">Гость</span>
+                <button onclick="logout()" class="logout-btn">Выйти</button>
+            </div>
+        </header>
+
+        <!-- Основной контент -->
+        <main class="dashboard-main">
+            <div class="page-title">
+                <h2>Каталог товаров</h2>
+            </div>
+
+            <!-- Таблица товаров -->
+            <div class="products-container">
+                <div class="table-container">
+                    <table id="productsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название товара</th>
+                                <th>Вес (кг)</th>
+                                <th>Объем (м³)</th>
+                                <th>Цена (₽)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <!-- Данные загружаются через JavaScript -->
+                            <tr>
+                                <td colspan="5" class="loading-row">Загрузка данных из базы...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/guest.js"></script>
+</body>
+
+</html>
